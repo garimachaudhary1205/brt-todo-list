@@ -2,10 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/task.dart';
 
-/// A single row in the task list.
-///
-/// Renders a checkbox to toggle completion, the task title (struck through
-/// when done), and a delete button.
+/// A single row in the task list: a checkbox, the title, and a delete button.
 class TaskTile extends StatelessWidget {
   const TaskTile({
     super.key,

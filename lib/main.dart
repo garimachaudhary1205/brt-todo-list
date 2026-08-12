@@ -11,7 +11,7 @@ class TodoApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = ColorScheme.fromSeed(seedColor: const Color(0xFF4F46E5));
+    final colorScheme = ColorScheme.fromSeed(seedColor: const Color(0xFF0E9F6E));
 
     return MaterialApp(
       title: 'To-Do',

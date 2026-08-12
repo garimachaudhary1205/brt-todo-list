@@ -4,10 +4,8 @@ import '../models/task.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/task_tile.dart';
 
-/// The single screen of the app.
-///
-/// Holds the in-memory list of tasks and rebuilds via [setState] whenever
-/// a task is added, toggled, or deleted.
+/// Main screen. Keeps the task list in memory and calls setState when a
+/// task is added, toggled or deleted.
 class TodoScreen extends StatefulWidget {
   const TodoScreen({super.key});
 

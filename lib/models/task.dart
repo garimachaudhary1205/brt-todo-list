@@ -1,7 +1,4 @@
-/// A single to-do item.
-///
-/// Kept intentionally small: an immutable-ish model with a [copyWith]
-/// helper so state updates stay explicit and predictable.
+/// A single to-do item. [copyWith] returns an updated copy.
 class Task {
   Task({required this.title, this.isCompleted = false});
 

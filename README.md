@@ -1,100 +1,71 @@
-# To-Do App — Flutter Intern Assignment
+# To-Do App
 
-A simple, clean To-Do application built with Flutter for the **BRT Multi Software LLP**
-Flutter Developer Intern assignment.
+A simple to-do app built with Flutter for the BRT Multi Software LLP Flutter intern assignment.
 
-## Features
+## What it does
 
-- **Add Task** — type a task and add it via the button or the keyboard's "done" action.
-- **Task List** — all tasks shown in a clean, scrollable list (newest on top).
-- **Complete Task** — tap a row or its checkbox to toggle completed / uncompleted (completed tasks are struck through).
-- **Delete Task** — delete any task, with an **Undo** option via a snackbar.
-- **Empty State** — a friendly message is shown when there are no tasks.
-- **Remaining counter** — the app bar shows how many tasks are still pending.
-- **Clean, responsive UI** — Material 3, safe-area aware, works across screen sizes.
+- Add a task by typing in the box and tapping the add button (or hitting done on the keyboard).
+- See all your tasks in a scrollable list, with the newest one on top.
+- Tap a task (or its checkbox) to mark it done or undone. Completed tasks get a strikethrough.
+- Delete a task with the trash icon. There's a short "Undo" option in case you tap it by mistake.
+- When there are no tasks, the screen shows a short empty message instead of a blank list.
+- The app bar shows how many tasks are still pending.
 
-## Screens / Behavior
+Tasks are stored in memory only, so closing the app clears the list. The assignment said local or in-memory data is fine, so I kept it simple and did not add a database.
 
-Data is kept **in memory** only (no backend, no persistence) as permitted by the assignment.
-Restarting the app clears the list.
-
-## Project Structure
+## Project structure
 
 ```
 lib/
-├── main.dart                  # App entry point + theme
-├── models/
-│   └── task.dart              # Task model (title + completed flag)
-├── screens/
-│   └── todo_screen.dart       # Main screen: state + list + input bar
-└── widgets/
-    ├── task_tile.dart         # Single task row
-    └── empty_state.dart       # Empty-list placeholder
+  main.dart                 App entry point and theme
+  models/
+    task.dart               Task model (title + done flag)
+  screens/
+    todo_screen.dart        Main screen: state, list and input bar
+  widgets/
+    task_tile.dart          One task row
+    empty_state.dart        The "no tasks" view
 ```
 
-State is managed with the built-in `StatefulWidget` + `setState()` — appropriate for
-an app of this size, keeping it simple with no extra state-management packages.
+I used a plain StatefulWidget with setState for the state, since the app is small and does not need a state management package.
 
-## Setup & Run
+## Running the project
 
-Requires the Flutter SDK ([install guide](https://docs.flutter.dev/get-started/install)).
+You need the Flutter SDK installed. See https://docs.flutter.dev/get-started/install if you don't have it.
 
 ```bash
-# 1. Get dependencies
-flutter pub get
-
-# 2. Run on a connected device / emulator
-flutter run
-
-# 3. Build a release APK
-flutter build apk --release
-# Output: build/app/outputs/flutter-apk/app-release.apk
+flutter pub get          # get dependencies
+flutter run              # run on a connected device or emulator
+flutter build apk        # build a release APK
 ```
 
-## Flutter Version
+The built APK ends up at `build/app/outputs/flutter-apk/app-release.apk`.
 
-- **Flutter:** 3.44.9 (stable channel)
-- **Dart:** 3.12.x (bundled with the above Flutter)
+## Versions
 
-## Packages Used
+- Flutter 3.44.9 (stable)
+- Dart 3.12.x (comes with that Flutter version)
 
-No third-party packages — only the Flutter SDK and Material components.
-(No packages were required for this scope.)
+## Packages
 
----
+No extra packages. Just the Flutter SDK and the built-in Material components.
 
-## Short Questions
+## Answers to the questions
 
-**1. Difference between `StatelessWidget` and `StatefulWidget`?**
-A `StatelessWidget` is immutable — it has no internal state that changes over time and
-rebuilds only when its inputs change (e.g. an icon or a label). A `StatefulWidget` keeps
-a mutable `State` object that can change during the widget's lifetime and trigger rebuilds
-(e.g. the task list that grows and updates here).
+**1. Difference between StatelessWidget and StatefulWidget?**
+A StatelessWidget never changes on its own once it is built, so it is used for things that only depend on the values passed into it. A StatefulWidget can hold data that changes while the app is running and rebuild itself when that data changes, like the task list in this app.
 
-**2. What is `setState()` used for in Flutter?**
-`setState()` tells the framework that a `StatefulWidget`'s state has changed, marking the
-widget dirty so Flutter re-runs its `build()` method and repaints the UI. You mutate the
-state inside the `setState(() { ... })` callback so the change and the rebuild stay in sync.
+**2. What is setState() used for?**
+setState() tells Flutter that some data in a StatefulWidget has changed. Flutter then runs build() again so the screen shows the new values. You put the change inside the setState callback so the update and the rebuild happen together.
 
-**3. Difference between `ListView` and `Column`?**
-Both arrange children vertically, but a `Column` lays out all children at once and does
-**not** scroll — overflowing content throws an error. A `ListView` is scrollable and, with
-`ListView.builder`, lazily builds only the visible items, making it the right choice for
-long or dynamic lists (like the task list).
+**3. Difference between ListView and Column?**
+A Column places its children in a vertical line but does not scroll, so it overflows if the content is taller than the screen. A ListView scrolls, and ListView.builder only builds the items that are visible, which makes it the right choice for long or changing lists like this one.
 
 **4. How would you handle an API call in Flutter?**
-Use an async function with a client such as the `http` package (or `dio`), `await` the
-response inside a `try/catch`, decode the JSON, and map it to model objects. In the UI I'd
-drive it with a `FutureBuilder` (or a state-management solution for larger apps) to show
-loading, error, and success states without blocking the UI thread.
+I would write an async function and use a package like http or dio to send the request, await the response inside a try/catch, and decode the JSON into model objects. In the UI I would show loading, error and success states, usually with a FutureBuilder for something small or a state management solution for a bigger app.
 
-**5. What is the purpose of `pubspec.yaml`?**
-It's the project's manifest: it declares the app name, description, version, the Dart/Flutter
-SDK constraints, dependencies (packages) and dev dependencies, plus assets and fonts. Running
-`flutter pub get` reads it to resolve and download everything the project needs.
+**5. What is the purpose of pubspec.yaml?**
+It is the config file for the project. It holds the app name, version, the Dart and Flutter SDK versions, the packages the project depends on, and any assets or fonts. Running `flutter pub get` reads it and downloads everything the project needs.
 
-**6. A Flutter project/feature you're most proud of, and your contribution?**
-_(Answer in your own words.)_ Example: I built the task-management screen of this app —
-designing a clean Material 3 UI, structuring the code into models/screens/widgets, and
-implementing add/toggle/delete with an undo action. My focus was keeping the state handling
-simple and the layout responsive and readable.
+**6. A Flutter project or feature you are most proud of, and your contribution?**
+_(Write your own answer here.)_
