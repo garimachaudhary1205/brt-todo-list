@@ -2,6 +2,18 @@
 
 A simple to-do app built with Flutter for the BRT Multi Software LLP Flutter intern assignment.
 
+## Demo
+
+A short screen recording of the app is in [`demo.mp4`](demo.mp4).
+
+## Download the APK
+
+Grab the installable Android build from the latest release:
+**[Download brt_todo_list.apk](https://github.com/garimachaudhary1205/brt-todo-list/releases/download/v1.0.0/brt_todo_list.apk)**
+(or see the [Releases page](https://github.com/garimachaudhary1205/brt-todo-list/releases)).
+
+On the device, open the file and allow "Install from unknown sources" if prompted.
+
 ## What it does
 
 - Add a task by typing in the box and tapping the add button (or hitting done on the keyboard).
@@ -68,4 +80,4 @@ I would write an async function and use a package like http or dio to send the r
 It is the config file for the project. It holds the app name, version, the Dart and Flutter SDK versions, the packages the project depends on, and any assets or fonts. Running `flutter pub get` reads it and downloads everything the project needs.
 
 **6. A Flutter project or feature you are most proud of, and your contribution?**
-_(Write your own answer here.)_
+During my internship at ConnectedH, I worked on the app used by delivery/field agents to reach the locations where they had to collect samples. The feature I am most proud of is the one that guided an agent to each collection point — showing the assigned pickup locations, helping them navigate to the right place, and letting them mark a stop as done once the sample was collected. My contribution was building this part of the flow in Flutter: laying out the screens, connecting them to the backend APIs, and handling the different states (loading, no assignments, and errors) so that agents out in the field could depend on it. It was satisfying because it turned a real, everyday operational task into a simple and reliable mobile screen.
