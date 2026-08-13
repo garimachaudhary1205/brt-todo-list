@@ -34,10 +34,23 @@ class _TodoScreenState extends State<TodoScreen> {
   }
 
   void _toggleTask(int index) {
+    final nowCompleted = !_tasks[index].isCompleted;
+    final title = _tasks[index].title;
     setState(() {
-      _tasks[index] =
-          _tasks[index].copyWith(isCompleted: !_tasks[index].isCompleted);
+      _tasks[index] = _tasks[index].copyWith(isCompleted: nowCompleted);
     });
+
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            nowCompleted ? 'Completed "$title"' : 'Moved "$title" back to active',
+          ),
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(milliseconds: 1500),
+        ),
+      );
   }
 
   void _deleteTask(int index) {
